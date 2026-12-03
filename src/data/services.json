@@ -1,0 +1,22 @@
+[
+  {"slug":"ac-installation","name":"AC Installation"},
+  {"slug":"washing-machine-service","name":"Washing Machine Service"},
+  {"slug":"inverter-fixing","name":"Inverter Fixing"},
+  {"slug":"fridge-service","name":"Fridge Service"},
+  {"slug":"ac-service","name":"AC Service"},
+  {"slug":"water-filter-service","name":"Water Filter Service"},
+  {"slug":"gas-stove-service-repair","name":"Gas Stove Service & Repair"},
+  {"slug":"plumbing","name":"Plumbing"},
+  {"slug":"carpenter-work","name":"Carpenter Work"},
+  {"slug":"bathroom-cleaning","name":"Bathroom Cleaning"},
+  {"slug":"bathroom-deep-cleaning","name":"Bathroom Deep Cleaning"},
+  {"slug":"house-deep-cleaning","name":"House Deep Cleaning"},
+  {"slug":"water-tank-cleaning","name":"Water Tank Cleaning"},
+  {"slug":"painting","name":"Painting"},
+  {"slug":"mason-work","name":"Mason Work"},
+  {"slug":"mason-helper-construction","name":"Mason Helper / Construction"},
+  {"slug":"event-planning","name":"Event Planning"},
+  {"slug":"mosquito-net-fixing","name":"Mosquito Net Fixing"},
+  {"slug":"trusted-house-servant","name":"Trusted House Servant"},
+  {"slug":"electricians","name":"Electricians"}
+]
