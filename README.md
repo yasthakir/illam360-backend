@@ -24,4 +24,4 @@ The API listens on `PORT` (5000 locally). `GET /api/health` is the health-check 
 4. Set `CLIENT_URL` to the deployed Vercel frontend origin (for example `https://your-project.vercel.app`).
 5. In Vercel, set `VITE_API_URL` to this Render service URL with `/api` appended, then redeploy the frontend.
 
-Add the Render service's outbound IP addresses to the MongoDB Atlas network access list. Keep SMTP and database credentials in Render environment variables; never commit `.env`.
+The backend is pinned to Node.js 22.x to avoid Render selecting a newer major runtime. Add the Render service's outbound IP addresses to the MongoDB Atlas network access list; a MongoDB TLS/server-selection error usually means Atlas is blocking the Render service or the `MONGODB_URI` points to the wrong cluster. Keep SMTP and database credentials in Render environment variables; never commit `.env`.
