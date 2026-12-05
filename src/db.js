@@ -14,9 +14,13 @@ export async function connect() {
 
 /** First start: fill services, areas and the first admin. Safe to run every time. */
 export async function ensureSeed() {
-  if (!(await Service.countDocuments())) {
-    await Service.insertMany(services.map((s, i) => ({ ...s, order: i, active: true })));
-    console.log(`[seed] ${services.length} services`);
+  const existingServices = new Set(await Service.distinct('slug'));
+  const missingServices = services
+    .map((service, order) => ({ ...service, order, active: true }))
+    .filter((service) => !existingServices.has(service.slug));
+  if (missingServices.length) {
+    await Service.insertMany(missingServices);
+    console.log(`[seed] ${missingServices.length} new services`);
   }
   if (!(await Area.countDocuments())) {
     await Area.insertMany(areas.map((name) => ({ name, active: true })));

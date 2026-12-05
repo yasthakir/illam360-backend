@@ -5,6 +5,8 @@
   {"slug":"fridge-service","name":"Fridge Service"},
   {"slug":"ac-service","name":"AC Service"},
   {"slug":"water-filter-service","name":"Water Filter Service"},
+  {"slug":"water-purifier-installation-service","name":"Water Purifier Installation & Service"},
+  {"slug":"false-ceiling-service","name":"False Ceiling Service"},
   {"slug":"gas-stove-service-repair","name":"Gas Stove Service & Repair"},
   {"slug":"plumbing","name":"Plumbing"},
   {"slug":"carpenter-work","name":"Carpenter Work"},
