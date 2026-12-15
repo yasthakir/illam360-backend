@@ -11,7 +11,7 @@ import partner from './routes/partner.js';
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(cors({ origin: config.clientUrl, credentials: false }));
+app.use(cors({ origin: [config.clientUrl, 'https://illam360.com', 'https://www.illam360.com'], credentials: false }));
 app.use(express.json({ limit: '100kb' }));
 
 const limiter = (max, windowMin = 15) => rateLimit({ windowMs: windowMin * 60e3, max, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many attempts. Please try again in a few minutes.' } });
