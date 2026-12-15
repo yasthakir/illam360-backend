@@ -13,7 +13,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false
+        value: https://www.illam360.com
       - key: ADMIN_EMAIL
         value: admin@illam360.in
       - key: ADMIN_PASSWORD

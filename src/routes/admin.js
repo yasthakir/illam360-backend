@@ -66,8 +66,8 @@ const bookingRow = (b) => ({
 });
 r.get('/bookings', ah(async (_q, res) => res.json((await Booking.find().sort('-createdAt')).map(bookingRow))));
 
-/** Partners who accepted this service AND work in the customer's area. */
-const candidatesFor = (b) => Partner.find({ active: true, areas: b.area, services: { $elemMatch: { slug: b.service, accepted: true } } }).sort('name');
+/** Active partners who listed this service and work in the customer's area. */
+const candidatesFor = (b) => Partner.find({ active: true, areas: b.area, services: { $elemMatch: { slug: b.service } } }).sort('name');
 r.get('/bookings/:id/candidates', ah(async (req, res) => {
   const b = await Booking.findById(req.params.id);
   if (!b) bad('Booking not found.', 404);
