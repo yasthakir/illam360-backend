@@ -47,8 +47,8 @@ r.post('/members/:id/accept', ah(async (req, res) => {
     experienceYears: m.experienceYears, areas: m.serviceAreas, services: m.skills.map((slug) => ({ slug, name: names[slug] || slug, accepted: false })),
   });
   m.status = 'accepted'; m.partner = p._id; m.decidedAt = new Date(); await m.save();
-  sendMail({ to: m.email, subject: 'Welcome to ILLAM360: your partner login', title: 'Your request is accepted', html: `<p>Hi ${esc(m.name)}, welcome to ILLAM360!</p><p><b>Login ID:</b> ${esc(m.phone)}<br><b>Password:</b> ${esc(password)} (last 4 digits of your mobile number)</p>${button(config.clientUrl + '/partner', 'Open partner login')}<p>After login, accept the services you want to do.</p>` });
-  res.json({ ok: true, loginId: m.phone, password });
+  const emailSent = await sendMail({ to: m.email, subject: 'Welcome to ILLAM360: your partner login', title: 'Your request is accepted', html: `<p>Hi ${esc(m.name)}, welcome to ILLAM360!</p><p><b>Login ID:</b> ${esc(m.phone)}<br><b>Password:</b> ${esc(password)} (last 4 digits of your mobile number)</p>${button(config.clientUrl + '/partner', 'Open partner login')}<p>After login, accept the services you want to do.</p>` });
+  res.json({ ok: true, emailSent });
 }));
 r.post('/members/:id/reject', ah(async (req, res) => {
   const m = await Member.findById(req.params.id);
@@ -130,7 +130,10 @@ r.post('/partners/:id/active', ah(async (req, res) => {
 r.post('/partners/:id/reset-password', ah(async (req, res) => {
   const p = await Partner.findById(req.params.id);
   if (!p) bad('Partner not found.', 404);
-  p.passwordHash = await bcrypt.hash(p.phone.slice(-4), 10); await p.save(); res.json({ ok: true, password: p.phone.slice(-4) });
+  const password = p.phone.slice(-4);
+  p.passwordHash = await bcrypt.hash(password, 10); await p.save();
+  const emailSent = await sendMail({ to: p.email, subject: 'Your ILLAM360 partner password was reset', title: 'Your partner password was reset', html: `<p>Hi ${esc(p.name)}, your partner password has been reset.</p><p><b>Login ID:</b> ${esc(p.phone)}<br><b>Password:</b> ${esc(password)}</p>${button(config.clientUrl + '/partner', 'Open partner login')}` });
+  res.json({ ok: true, emailSent });
 }));
 
 /* ---------- Payments ---------- */

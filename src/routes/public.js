@@ -37,7 +37,7 @@ r.post('/members', ah(async (req, res) => {
     experienceYears: Number(b.experienceYears), experienceDetails: clean(b.experienceDetails, 1000), previousWork: clean(b.previousWork, 300),
     skills, serviceAreas, languages: clean(b.languages, 100), availability: clean(b.availability, 100), ownTools: clean(b.ownTools, 100), about: clean(b.about, 600),
   });
-  sendMail({ to: email, subject: 'We received your ILLAM360 membership request', title: 'Request received', html: `<p>Hi ${esc(m.name)},</p><p>Thank you for applying to join ILLAM360. Our team will verify your details. Once approved, you will receive your partner login details.</p>` });
+  sendMail({ to: email, subject: 'We received your ILLAM360 membership request', title: 'Request received', html: `<p>Hi ${esc(m.name)},</p><p>Thank you for applying to join ILLAM360. Our team will review your details and contact you soon. If your application is accepted, we will email your partner login details.</p>` });
   notifyAdmin('New member request', `<p>${esc(m.name)} (${esc(phone)}) applied to join.</p>`);
   res.status(201).json({ ok: true });
 }));
